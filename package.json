@@ -1,0 +1,13 @@
+﻿{
+  "name": "text23-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare free-plan deployment: static new-api web console + API reverse proxy to a running new-api backend.",
+  "scripts": {
+    "deploy": "npx wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

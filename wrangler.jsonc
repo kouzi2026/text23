@@ -1,0 +1,12 @@
+﻿{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "text23",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-19",
+  "observability": { "enabled": true },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "web/dist",
+    "html_handling": "auto-trailing-slash"
+  }
+}
