@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王有 · 作品集与笔记</title>
+<meta name="description" content="王有的个人作品集与文章笔记：品牌、网页、插画与数据可视化作品。">
+<style>
+  :root{
+    --paper:#FAF9F4;
+    --paper-2:#F2F0E8;
+    --ink:#161615;
+    --ink-soft:#6E6C63;
+    --line:#DCD9CC;
+    --accent:#2E5BFF;
+    --accent-ink:#FFFFFF;
+    --green:#3FA46B;
+    --radius:6px;
+    --maxw:1080px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:8px 14px;z-index:100}
+  .skip:focus{left:8px;top:8px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(250,249,244,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-weight:700;letter-spacing:.02em;font-size:15px;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+  .brand small{font-family:var(--mono);font-size:11px;color:var(--ink-soft);font-weight:400}
+  nav.main{display:flex;gap:4px}
+  nav.main a{
+    text-decoration:none;font-size:13.5px;color:var(--ink-soft);
+    padding:7px 12px;border-radius:999px;transition:background .15s,color .15s;
+  }
+  nav.main a:hover{background:var(--paper-2);color:var(--ink)}
+  nav.main a.active{color:var(--accent);font-weight:600}
+  @media (max-width:640px){
+    .bar{height:54px}
+    nav.main a{padding:6px 9px;font-size:12.5px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  .hero .kicker{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-soft);
+    text-transform:uppercase;display:flex;gap:14px;align-items:center;margin:0 0 26px;
+  }
+  .hero .kicker::before{content:"";width:34px;height:1px;background:var(--ink);flex:none}
+  .hero .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  h1.hero-title{
+    font-size:clamp(38px,6.2vw,72px);line-height:1.12;letter-spacing:-.02em;
+    font-weight:800;margin:0 0 22px;max-width:18em;
+  }
+  h1.hero-title em{font-style:normal;color:var(--accent)}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--ink-soft);margin:0;
+  }
+  .hero-meta li{list-style:none;display:flex;gap:8px;align-items:center}
+  .hero-meta li::before{content:"";width:5px;height:5px;background:var(--ink);border-radius:1px;flex:none}
+  .hero-meta .ok::before{background:var(--green)}
+
+  /* ---------- section heads ---------- */
+  section{padding:72px 0}
+  .sec-head{
+    display:flex;align-items:baseline;gap:18px;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:14px;
+  }
+  .sec-head .no{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600}
+  .sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:0;letter-spacing:-.01em;font-weight:800}
+  .sec-head .hint{margin-left:auto;font-size:13px;color:var(--ink-soft);font-family:var(--mono)}
+
+  /* ---------- works ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .filters button{
+    font:inherit;font-size:13.5px;padding:7px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    transition:all .15s;
+  }
+  .filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(22,22,21,.08)}
+  .card .art{display:block;width:100%;aspect-ratio:4/3;background:var(--paper-2)}
+  .card .art svg{display:block;width:100%;height:100%}
+  .card .body{padding:18px 20px 20px}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+  .card h3{font-size:18px;margin:0;letter-spacing:-.01em}
+  .card .yr{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+  .card p{font-size:14px;color:var(--ink-soft);margin:0}
+  .card .tag{
+    display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+    color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:3px 10px;
+  }
+  .card.hide{display:none}
+  .empty{display:none;padding:40px;text-align:center;color:var(--ink-soft);font-size:14px}
+  .empty.show{display:block}
+
+  /* ---------- notes ---------- */
+  .note-list{border-top:1px solid var(--line)}
+  .note{
+    display:grid;grid-template-columns:96px 1fr auto auto;gap:18px;align-items:baseline;
+    padding:20px 8px;border-bottom:1px solid var(--line);text-decoration:none;
+    transition:background .15s, padding-left .15s;
+  }
+  .note:hover{background:#fff;padding-left:16px}
+  .note .date{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft)}
+  .note h3{margin:0;font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+  .note .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+  .note .arrow{color:var(--ink);font-size:16px;transition:transform .15s}
+  .note:hover .arrow{transform:translateX(4px);color:var(--accent)}
+  .note p{margin:2px 0 0;font-size:13.5px;color:var(--ink-soft)}
+  @media (max-width:640px){
+    .note{grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:4px 10px}
+    .note .date{grid-column:1/-1}
+    .note .tag{grid-row:2;justify-self:end}
+    .note h3{grid-column:1/-1;grid-row:2}
+    .note .arrow{display:none}
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:28px}}
+  .about-grid p{margin:0 0 16px;font-size:15.5px}
+  .facts{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:22px}
+  .facts h3{margin:0 0 14px;font-size:14px;font-family:var(--mono);letter-spacing:.08em;color:var(--ink-soft)}
+  .facts ul{list-style:none;margin:0;padding:0}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .facts li:last-child{border-bottom:0}
+  .facts li b{font-family:var(--mono);font-size:13px;font-weight:600}
+  .facts .skills{display:flex;flex-wrap:wrap;gap:6px}
+  .facts .skills span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink-soft);background:var(--paper)}
+
+  /* ---------- contact ---------- */
+  .contact{border-top:1px solid var(--line);padding:84px 0 64px}
+  .contact h2{font-size:clamp(30px,5vw,54px);letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+  .contact h2 em{font-style:normal;color:var(--accent)}
+  .contact .lead{max-width:44em;color:var(--ink-soft);margin:0 0 30px}
+  .copy-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .email{
+    font-family:var(--mono);font-size:clamp(16px,2.6vw,22px);font-weight:600;letter-spacing:-.01em;
+    text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px;
+  }
+  .copy-btn{
+    font:inherit;font-size:13.5px;cursor:pointer;background:var(--ink);color:#fff;border:0;border-radius:999px;
+    padding:9px 18px;min-width:88px;transition:background .15s;
+  }
+  .copy-btn:hover{background:var(--accent)}
+  .copy-btn.done{background:var(--green)}
+
+  footer.site{border-top:1px solid var(--line);padding:22px 0 34px}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);font-family:var(--mono)}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<a class="skip" href="#works">跳到内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">王有 <small>PORTFOLIO · 2026</small></a>
+    <nav class="main" aria-label="页面导航">
+      <a href="#works">作品</a>
+      <a href="#notes">笔记</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" aria-label="首页">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>PORTFOLIO &amp; NOTES — 2026</p>
+    <h1 class="hero-title">把作品和笔记，<br>安静地放在<em>网上</em>。</h1>
+    <ul class="hero-meta">
+      <li>品牌 · 网页 · 插画 · 数据可视化</li>
+      <li class="ok">目前可以合作</li>
+      <li>本页为单文件静态站，可直接托管</li>
+    </ul>
+  </section>
+
+  <!-- ============ WORKS ============ -->
+  <section id="works" class="wrap" aria-label="作品">
+    <div class="sec-head">
+      <span class="no">01</span><h2>作品</h2><span class="hint">SELECTED WORKS</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="按类型筛选作品">
+      <button aria-pressed="true" data-filter="all">全部</button>
+      <button aria-pressed="false" data-filter="brand">品牌</button>
+      <button aria-pressed="false" data-filter="web">网页</button>
+      <button aria-pressed="false" data-filter="illustration">插画</button>
+      <button aria-pressed="false" data-filter="data">数据</button>
+    </div>
+
+    <div class="grid" id="work-grid">
+      <article class="card" data-cat="brand">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="">
+            <rect width="400" height="300" fill="#F2F0E8"/>
+            <g fill="none" stroke="#161615">
+              <circle cx="130" cy="150" r="72" stroke-width="2"/>
+              <circle cx="130" cy="150" r="50" stroke-width="2"/>
+              <circle cx="130" cy="150" r="28" stroke-width="2"/>
+            </g>
+            <circle cx="130" cy="150" r="10" fill="#2E5BFF"/>
+            <g stroke="#161615" stroke-width="2">
+              <line x1="250" y1="80" x2="250" y2="220"/>
+              <line x1="300" y1="80" x2="300" y2="220"/>
+              <line x1="350" y1="80" x2="350" y2="220"/>
+            </g>
+            <rect x="322" y="96" width="56" height="12" fill="#2E5BFF"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="top"><h3>「星野」品牌系统</h3><span class="yr">2026</span></div>
+          <p>为户外露营品牌建立标志、色彩与版式规范，覆盖包装与线上传播物料。</p>
+          <span class="tag">品牌设计</span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="web">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="">
+            <rect width="400" height="300" fill="#F2F0E8"/>
+            <g fill="#DCD9CC">
+              <rect x="52" y="52" width="44" height="44" rx="6"/><rect x="112" y="52" width="44" height="44" rx="6"/>
+              <rect x="52" y="112" width="44" height="44" rx="6"/><rect x="172" y="52" width="44" height="44" rx="6"/>
+              <rect x="112" y="112" width="44" height="44" rx="6"/><rect x="172" y="112" width="44" height="44" rx="6"/>
+              <rect x="52" y="172" width="44" height="44" rx="6"/><rect x="112" y="172" width="44" height="44" rx="6"/>
+              <rect x="172" y="172" width="44" height="44" rx="6"/>
+            </g>
+            <rect x="112" y="112" width="44" height="44" rx="6" fill="#2E5BFF"/>
+            <g stroke="#161615" stroke-width="2">
+              <line x1="268" y1="60" x2="348" y2="60"/><line x1="268" y1="100" x2="328" y2="100"/>
+              <line x1="268" y1="140" x2="348" y2="140"/><line x1="268" y1="180" x2="308" y2="180"/>
+            </g>
+            <circle cx="336" cy="180" r="22" fill="none" stroke="#2E5BFF" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="top"><h3>Lumen 设计系统</h3><span class="yr">2025</span></div>
+          <p>一套面向小型团队的轻量设计系统：组件库、栅格与色彩 token，配套文档站点。</p>
+          <span class="tag">网页 / 系统</span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="illustration">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="">
+            <rect width="400" height="300" fill="#F2F0E8"/>
+            <g fill="none" stroke="#161615" stroke-width="3">
+              <path d="M40 190 C 110 120, 150 120, 200 190 S 300 260, 360 190"/>
+              <path d="M40 160 C 110 90, 150 90, 200 160 S 300 230, 360 160"/>
+            </g>
+            <circle cx="300" cy="86" r="34" fill="#2E5BFF"/>
+            <path d="M40 230 C 110 160, 150 160, 200 230 S 300 300, 360 230" fill="none" stroke="#3FA46B" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="top"><h3>《四季的光》</h3><span class="yr">2025</span></div>
+          <p>一组以四季光线为主题的插画系列，用于个人出版物与展场输出。</p>
+          <span class="tag">插画</span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="data">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="">
+            <rect width="400" height="300" fill="#F2F0E8"/>
+            <g fill="#161615">
+              <rect x="70" y="170" width="34" height="80"/>
+              <rect x="130" y="120" width="34" height="130"/>
+              <rect x="190" y="90" width="34" height="160"/>
+              <rect x="250" y="140" width="34" height="110"/>
+              <rect x="310" y="70" width="34" height="180" fill="#2E5BFF"/>
+            </g>
+            <line x1="60" y1="250" x2="360" y2="250" stroke="#161615" stroke-width="2"/>
+            <polyline points="70,150 130,100 190,140 250,80 310,50" fill="none" stroke="#3FA46B" stroke-width="3"/>
+            <circle cx="310" cy="50" r="6" fill="#3FA46B"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="top"><h3>城市数据花园</h3><span class="yr">2024</span></div>
+          <p>把公开的城市数据做成可交互的可视化长图：温度、绿量、步行的十年对比。</p>
+          <span class="tag">数据可视化</span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="illustration">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="">
+            <rect width="400" height="300" fill="#F2F0E8"/>
+            <g opacity="0.9">
+              <circle cx="170" cy="130" r="62" fill="none" stroke="#161615" stroke-width="2"/>
+              <circle cx="230" cy="130" r="62" fill="none" stroke="#2E5BFF" stroke-width="2"/>
+              <circle cx="200" cy="166" r="62" fill="none" stroke="#3FA46B" stroke-width="2"/>
+            </g>
+            <circle cx="200" cy="142" r="18" fill="#161615"/>
+            <g stroke="#161615" stroke-width="2">
+              <line x1="300" y1="220" x2="340" y2="220"/><line x1="300" y1="240" x2="324" y2="240"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="top"><h3>「纸间」封面系列</h3><span class="yr">2024</span></div>
+          <p>为独立出版物设计的三册封面：重叠圆、色带与留白，印刷与电子版同步。</p>
+          <span class="tag">插画 / 印刷</span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="web">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 300" role="img" aria-label="">
+            <rect width="400" height="300" fill="#F2F0E8"/>
+            <g stroke="#161615" stroke-width="4">
+              <line x1="56" y1="240" x2="136" y2="60"/><line x1="96" y1="240" x2="176" y2="60"/>
+              <line x1="136" y1="240" x2="216" y2="60"/><line x1="176" y1="240" x2="256" y2="60"/>
+              <line x1="216" y1="240" x2="296" y2="60"/>
+            </g>
+            <rect x="300" y="60" width="44" height="180" fill="#2E5BFF"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="top"><h3>博物馆特展网页</h3><span class="yr">2023</span></div>
+          <p>为当代艺术展做的落地页：慢速轮播、长文排版与无障碍读图说明。</p>
+          <span class="tag">网页</span>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="work-empty" role="status">这个分类下暂时没有作品。</p>
+  </section>
+
+  <!-- ============ NOTES ============ -->
+  <section id="notes" class="wrap" aria-label="笔记">
+    <div class="sec-head">
+      <span class="no">02</span><h2>笔记</h2><span class="hint">NOTES &amp; WRITING</span>
+    </div>
+    <div class="note-list">
+      <a class="note" href="#notes">
+        <span class="date">2026-11-02</span>
+        <div><h3>留白不是没设计，是设计的一部分</h3><p>从排版里被浪费掉的"空隙"谈起。</p></div>
+        <span class="tag">设计</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="note" href="#notes">
+        <span class="date">2026-08-14</span>
+        <div><h3>一个人也能发布的网站</h3><p>从写好第一个页面，到挂在公共域名上，全程 20 分钟。</p></div>
+        <span class="tag">开发</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="note" href="#notes">
+        <span class="date">2026-05-21</span>
+        <div><h3>给数据画图之前，先问三个问题</h3><p>观众是谁？要他们做什么决定？哪些数字最重要？</p></div>
+        <span class="tag">数据</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="note" href="#notes">
+        <span class="date">2026-03-09</span>
+        <div><h3>插画里的光：从观察对象到一笔落色</h3><p>记录《四季的光》系列的创作过程。</p></div>
+        <span class="tag">插画</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="wrap" aria-label="关于">
+    <div class="sec-head">
+      <span class="no">03</span><h2>关于</h2><span class="hint">ABOUT</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>我是王有，做设计，也写东西。平时在品牌、网页和插画之间来回切换，最近更关注"一个人也能维护得起"的网站和出版物。</p>
+        <p>我偏好干净的版面、克制的使用色彩，以及把复杂的东西说得简短一些。本页就是一个例子：单文件、无依赖、打开即用。</p>
+        <p>不忙的时候会更新笔记栏目，写得慢但会一直写。</p>
+      </div>
+      <aside class="facts" aria-label="快速事实">
+        <h3>FACTS / 快速事实</h3>
+        <ul>
+          <li>合作状态 <b>开放中</b></li>
+          <li>响应时间 <b>48 小时内</b></li>
+          <li>工作方式 <b>远程 / 线上协作</b></li>
+          <li style="display:block">
+            <b style="display:block;margin-bottom:10px">技能</b>
+            <div class="skills">
+              <span>品牌设计</span><span>网页开发</span><span>插画</span><span>数据可视化</span><span>写作</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact" aria-label="联系">
+    <div class="wrap">
+      <div class="sec-head" style="border-bottom:0;margin-bottom:26px">
+        <span class="no">04</span><h2 style="font-size:18px">联系</h2>
+      </div>
+      <h2>有项目，或者想聊聊<em>设计</em>？</h2>
+      <p class="lead">发邮件即可，附上大致想法和时间表。预算范围可以写，也可以留空。</p>
+      <div class="copy-row">
+        <a class="email" href="mailto:hello@example.com" id="email-link">hello@example.com</a>
+        <button class="copy-btn" id="copy-email" type="button" aria-label="复制邮箱地址">复制</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 王有 · 单文件静态页</span>
+    <a href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 作品筛选 */
+  var buttons = document.querySelectorAll(".filters button");
+  var cards = document.querySelectorAll("#work-grid .card");
+  var empty = document.getElementById("work-empty");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-filter");
+      buttons.forEach(function(b){ b.setAttribute("aria-pressed", b===btn ? "true":"false"); });
+      var shown = 0;
+      cards.forEach(function(c){
+        var ok = (f==="all") || (c.getAttribute("data-cat")===f);
+        c.classList.toggle("hide", !ok);
+        if(ok) shown++;
+      });
+      empty.classList.toggle("show", shown===0);
+    });
+  });
+
+  /* 滚动监听：当前章节高亮导航 */
+  var navLinks = document.querySelectorAll("nav.main a");
+  var sections = ["works","notes","about","contact"].map(function(id){ return document.getElementById(id); });
+  function onScroll(){
+    var y = window.scrollY + 80;
+    var current = null;
+    sections.forEach(function(sec){ if(sec && sec.offsetTop <= y) current = sec.id; });
+    navLinks.forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href")==="#"+current);
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* 复制邮箱 */
+  var copyBtn = document.getElementById("copy-email");
+  var email = document.getElementById("email-link").textContent.trim();
+  copyBtn.addEventListener("click", function(){
+    function done(){
+      copyBtn.textContent = "已复制";
+      copyBtn.classList.add("done");
+      setTimeout(function(){ copyBtn.textContent = "复制"; copyBtn.classList.remove("done"); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = email; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.left="-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
