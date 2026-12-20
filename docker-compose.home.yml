@@ -1,4 +1,4 @@
-﻿# 家用全栈网关：new-api(Go, 内嵌 Web 控制台) + Caddy(自动 HTTPS 证书)
+# 家用全栈网关：new-api(Go, 内嵌 Web 控制台) + Caddy(自动 HTTPS 证书)
 #
 # 用法（家机, 需已安装 Docker 与 docker compose 插件）:
 #   git clone https://github.com/kouzi2026/text23.git && cd text23

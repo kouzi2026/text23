@@ -1,4 +1,4 @@
-﻿#!/bin/sh
+#!/bin/sh
 set -e
 
 # Deploy the new-api web console to Cloudflare (free plan).

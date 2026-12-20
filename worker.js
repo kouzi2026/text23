@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Cloudflare Worker (free plan) hosting the new-api web console.
  *
  * Free plan cannot run the Go gateway (Cloudflare Containers is paid-only),

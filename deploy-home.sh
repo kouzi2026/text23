@@ -1,4 +1,4 @@
-﻿#!/bin/sh
+#!/bin/sh
 # 家机一键部署: new-api 网关 + Caddy HTTPS (全部跑在本机)
 # 用法: 把仓库整个目录放在家机上, 执行  sh deploy-home.sh
 set -e

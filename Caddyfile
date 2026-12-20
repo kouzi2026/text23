@@ -1,4 +1,4 @@
-﻿# 家用网关 HTTPS 反代。默认域名 textzf.himzf.dpdns.org;
+# 家用网关 HTTPS 反代。默认域名 textzf.himzf.dpdns.org;
 # 若换域名/子域, 直接改下面这一行的主机名即可。
 #
 # Caddy 启动时会自动向 Let's Encrypt 申请/续期证书, 无需手工配置证书。
